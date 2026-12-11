@@ -6,14 +6,14 @@
 
 A Python 3.13 (stdlib only, no network) exact solver for single-source
 shortest-path queries on large sparse directed graphs with non-negative
-integer edge weights — an entry for the [make.fun bounty](https://make.fun/bounty/u-hamsyh-shortest-path-blitz-fastest-solver-wins-2c8a95d6) ( pot).
+integer edge weights — an entry for the [make.fun bounty](https://make.fun/bounty/u-hamsyh-shortest-path-blitz-fastest-solver-wins-2c8a95d6) ($2 pot).
 
 ## The task
 
-For each query $: the least total weight of a directed path from $
-to $, or hBc1$ when $ is unreachable. Exact integers (answers pass ^{53}$);
-weights /bin/bash$ to 0^{12}$, including /bin/bashhBcweight edges and cycles, parallel
-edges, self-loops, and  = t$ (answer /bin/bash$).
+For each query (s, t): the least total weight of a directed path from s
+to t, or -1 when t is unreachable. Exact integers (answers pass 2^53);
+weights 0 to 10^12, including 0-weight edges and cycles, parallel
+edges, self-loops, and s = t (answer 0).
 
 ## How it runs
 
@@ -42,13 +42,13 @@ is closed there, so the program is file-based; when run locally with no
   (`ex1-brief`, `ex2-edges`, `ex3-single`, `p1-practice`).
 - 600 random cases cross-checked against an independent Floyd–Warshall
   implementation — all match, including disconnected graphs, zero-weight
-  edges and cycles, huge weights (up to  \times 10^{13}$), self-loops,
+  edges and cycles, huge weights (up to 2 x 10^13), self-loops,
   single-node graphs, no-edge graphs, chains, and repeated query pairs.
 - Stress tests at the hidden-test maxima (25,000 nodes / 60,000 edges /
   50,000 queries) and on chain, fan-out, many-sources and ties shapes all
-  run well inside the caps on this VM (practice test ≈ 0.12–0.19 s wall
-  including interpreter startup; reference took 0.38 s on the graders'
-  practice test).
+  run well inside the caps on this VM (practice test approx. 0.12–0.19 s
+  wall including interpreter startup; the reference took 0.38 s on the
+  graders' practice test).
 - Against a reference-style baseline (list-of-lists adjacency, fresh
   `[inf]*N` per source, heapq with early stop) on the same machine, this
   entry is faster on the many-sources, ties and fan-out shapes and within
