@@ -129,8 +129,13 @@ def solve(data):
     return ("\n".join(map(str, ans)) + "\n").encode()
 
 def main():
-    in_dir = os.environ.get("SP_INPUT_DIR", "/input")
-    out_dir = os.environ.get("SP_OUTPUT_DIR", "/output")
+    # The grader passes the mounts as MAKEFUN_INPUT_DIR / MAKEFUN_OUTPUT_DIR
+    # when it runs unisolated (grade-local --driver process); in the docker
+    # sandbox they are the real /input and /output. SP_* is a local alias.
+    in_dir = (os.environ.get("MAKEFUN_INPUT_DIR")
+              or os.environ.get("SP_INPUT_DIR", "/input"))
+    out_dir = (os.environ.get("MAKEFUN_OUTPUT_DIR")
+               or os.environ.get("SP_OUTPUT_DIR", "/output"))
     try:
         names = sorted(os.listdir(in_dir))
     except OSError:
